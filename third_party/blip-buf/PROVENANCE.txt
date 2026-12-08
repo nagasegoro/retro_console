@@ -1,0 +1,13 @@
+blip_buf (band-limited audio buffer) -- UNMODIFIED copy of the source and license files.
+
+Upstream : https://github.com/nesbox/blip-buf  (commit 330226d9b55ecbeea644e17b5e0f096a165ca07e)
+           this is the exact commit that TIC-80 v1.4.1 pins as vendor/blip-buf.
+Author   : Shay Green <gblargg@gmail.com> (see readme.txt)
+License  : GNU Lesser General Public License, version 2.1 or (at your option) any later version (see license.txt)
+
+Why it is here: the web player web/tic80lua.wasm (a patched TIC-80 v1.4.1 build) is statically linked with blip_buf, which is
+licensed under the LGPL. This directory is the library's corresponding source. To modify the library and relink, edit it in the
+TIC-80 checkout that tools/tic80/build.sh creates (vendor/blip-buf) and run build.sh again: it rebuilds web/tic80.js and
+web/tic80lua.wasm from source (TIC-80 v1.4.1 + tools/tic80/tic80-v1.4.1-kana8.patch).
+
+The rest of this resource is MIT (see ../../LICENSE); this directory keeps its own license (LGPL 2.1).

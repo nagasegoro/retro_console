@@ -1,0 +1,24 @@
+# retro_console: server.cfg の例 / example lines for server.cfg
+# 起動の順番: oxmysql → ox_lib → ox_inventory →(フレームワーク)→ retro_console。フレームワークと retro_console の順は問いません(最大 30 秒待って、起動しているものを自動で選びます)。
+# Start order: oxmysql -> ox_lib -> ox_inventory -> (framework) -> retro_console. The framework may start before or after retro_console (it waits up to 30 s and auto-detects).
+
+ensure oxmysql
+ensure ox_lib
+ensure qbx_core        # or your framework (qb-core / es_extended are experimental) / 他のフレームワークでも可
+ensure ox_inventory
+ensure ox_target       # 任意(無ければ E キーで使います)/ optional (without it, terminals use the E key)
+ensure retro_console
+
+# OneSync が必要です(ox_lib / ox_inventory と同じ) / OneSync is required (same as ox_lib / ox_inventory)
+# set onesync on
+
+# 管理者(カートリッジの無効化・一覧・記録など)/ admins (list/disable cartridges, logs, ...)
+add_ace group.admin retro_console.admin allow
+
+# フレームワークが無い環境で、作る側を使える人 / who may use the work terminals when there is no framework (standalone)
+# add_ace group.gamedev retro_console.use allow
+# add_principal identifier.license:xxxxxxxx group.gamedev
+
+# Discord Webhook(任意。秘密の URL なので、config.lua ではなくここに書く。クライアントには送られません)
+# optional Discord webhook. The URL is secret: keep it here, not in config.lua (config.lua is sent to clients).
+# set retro_console_webhook "https://discord.com/api/webhooks/..."
