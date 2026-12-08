@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>retro_console</title>
+  <link rel="stylesheet" href="retro.css">
+</head>
+<body>
+  <div id="root" hidden>
+
+    <!-- 【開発モード】ソフトメーカーが、机のPCで使う。完全版の TIC-80(エディタ付き) -->
+    <div id="pc" hidden>
+      <div id="pc-title">開発端末 — TIC-80</div>
+      <div id="pc-monitor"><div id="pc-screen"><canvas id="canvas-dev" tabindex="0" oncontextmenu="event.preventDefault()"></canvas><textarea id="ime-sink" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-hidden="true"></textarea></div></div>
+      <div id="pc-stand"></div>
+      <div id="pc-bar">
+        <button id="publish-btn">💾 カートリッジに書き込む</button>
+        <button id="refresh-btn" hidden>🔄 最新を取り込む</button>
+        <div class="vol" id="vol-dev"></div>
+        <button id="power-btn-dev">⏻ POWER</button>
+        <span id="pc-hint">Esc: コンソール/エディタ切替 ・ 保存(save 名前)した作品は自動でサーバーに残ります</span>
+      </div>
+    </div>
+
+    <!-- 【遊ぶモード】ミント色の携帯機(小道具 retro_handheld_prop と同じ配色。初代ゲームボーイの写しにはしない)。カートリッジを選ぶと、ゲームが直接起動する(コンソール・エディタなし) -->
+    <div id="gb" hidden>
+      <div id="bezel">
+        <div id="bezel-top"><i></i><span>RETRO CONSOLE</span><i></i></div>
+        <div id="screen">
+          <canvas id="canvas-play" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+          <div id="picker" hidden>
+            <div id="picker-title">カートリッジを えらんでね</div>
+            <ul id="picker-list"></ul>
+            <div id="picker-help">↑↓: えらぶ   Enter: スタート</div>
+          </div>
+          <div id="gb-menu" hidden>
+            <div id="gb-menu-title">PAUSE</div>
+            <button id="gb-resume">▶ つづける</button>
+            <button id="gb-quit">■ やめる</button>
+          </div>
+        </div>
+        <div id="bezel-bottom">
+          <span id="led"></span>
+          <button id="power-btn" title="電源を切る(閉じる)"><b></b><span>POWER</span></button>
+          <div class="vol" id="vol-gb"></div>
+          <div id="pills"><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 書き込み(カートリッジ化)の入力欄 -->
+    <div id="publish-modal" hidden>
+      <div id="publish-box">
+        <h3 id="pub-h">カートリッジに書き込む</h3>
+        <p id="pub-l1">書き込む作品:</p>
+        <select id="publish-name"></select>
+        <p id="publish-project" hidden></p>
+        <p id="pub-l2">タイトル(カートリッジの名前):</p>
+        <input id="publish-title" maxlength="40" placeholder="例: 私のはじめてのゲーム">
+        <div id="publish-buttons"><button id="publish-ok">書き込む</button><button id="publish-cancel">キャンセル</button></div>
+        <p id="publish-note">書き込むと、持ち物に「ゲームカートリッジ」が1つ増えます。</p>
+      </div>
+    </div>
+
+    <div id="toast" hidden></div>
+
+    <button id="close-btn" title="閉じる (Ctrl+Shift+Q)">✕</button>
+    <div id="hint"></div>
+  </div>
+  <script src="retro.js"></script>
+</body>
+</html>

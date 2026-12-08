@@ -1,0 +1,94 @@
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: transparent; font-family: Arial, Helvetica, "Yu Gothic", Meiryo, sans-serif; }
+
+#root { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86); overflow: hidden; }
+#root[hidden], [hidden] { display: none !important; }
+
+/* =============================== 遊ぶモード: ミント色の携帯機 =============================== */
+/* 配色は、小道具(tools/prop/)・持ち物のアイコンと同じ: ミント色の本体 + ネイビーの画面枠 + クリーム色のつまみ + コーラルの点。
+   初代ゲームボーイの特徴(縦長・グレー・緑の液晶・右下だけ大きく丸い角・「DOT MATRIX」風の文字・上の溝)は使わない。 */
+/* 大きさの基準 --s(1em の長さ)。本体の見える範囲(縦 約92em、横 144em)が、画面(上に ✕ 用の余白 56px)に収まるように決める */
+#gb { --s: min(calc((100vh - 56px) / 92), calc(96vw / 144)); font-size: var(--s); position: absolute; left: 50%; transform: translateX(-50%); top: 56px; width: 144em; height: 140em; box-sizing: border-box; padding: 10em 14em 0;
+  background: linear-gradient(#a3e3d2 0%, #8fd6c4 55%, #7cc4b0 100%);
+  border-radius: 12em 12em 0 0; box-shadow: inset 0 .6em 0 #c4f0e4, inset 0 0 0 .5em #6db8a6, 0 0 0 .6em #3f7f70, 0 0 8em #000; }
+#bezel { position: relative; box-sizing: border-box; width: 116em; padding: 5em 8em 5em; background: #1f2547; border-radius: 5em; box-shadow: inset 0 .5em .6em #343b66, 0 .6em 1.2em rgba(0,0,0,.35); }
+#bezel-top { display: flex; align-items: center; gap: 2em; height: 4em; margin-bottom: 1.2em; color: #8f96c8; }
+#bezel-top span { font-size: 2.6em; font-weight: bold; letter-spacing: .25em; white-space: nowrap; line-height: 1; }
+#bezel-top i { flex: 1; height: .22em; background: #343b66; }
+/* TIC-80 の実寸は 256x144(240x136 の画面 + 周囲の縁)。幅 100em のとき高さ 56.25em */
+#screen { position: relative; width: 100em; aspect-ratio: 256 / 144; background: #1a1c2c; box-shadow: 0 0 0 .7em #14172e, inset 0 0 1.4em #000; overflow: hidden; }
+#canvas-play, #canvas-dev { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; outline: none; }
+#bezel-bottom { position: relative; height: 6em; }
+#led { position: absolute; left: -4.2em; top: -33em; width: 1.6em; height: 1.6em; border-radius: 50%; background: #ff6f61; box-shadow: 0 0 1.2em #ff6f61, 0 0 .3em #fff inset; }
+/* 電源スイッチ(押すと、ゲームを終了して画面を閉じる。✕ や Ctrl+Shift+Q と同じ) */
+#power-btn { position: absolute; z-index: 2; left: 0; top: 1.2em; display: flex; align-items: center; gap: 1.4em; background: none; border: 0; padding: 0; cursor: pointer; color: #8f96c8; font: inherit; }
+#power-btn b { display: block; position: relative; width: 9em; height: 3em; border-radius: 1.5em; background: #14172e; box-shadow: inset 0 .3em .5em #000; }
+#power-btn b::after { content: ''; position: absolute; top: .4em; right: .4em; width: 3.6em; height: 2.2em; border-radius: 1.1em; background: #e8e2cf; box-shadow: inset 0 -.3em 0 #c9c2ab; transition: right .15s; }
+#power-btn:hover b::after, #power-btn.off b::after { right: 5em; }
+#power-btn span { font-size: 2.2em; font-weight: bold; letter-spacing: .2em; line-height: 1; }
+#power-btn:hover { color: #ff6f61; }
+#pc-bar #power-btn-dev { background: #b13e53; margin-left: auto; }
+#pc-bar #power-btn-dev:hover { background: #d1495f; }
+/* 音量(ボタン)。携帯機は、枠の右下。作業端末は、下の操作バー。段(0〜10)は、小さな棒 10 本(押した棒の段になる)。− / + でも変えられる */
+.vol { display: flex; align-items: center; gap: .5em; user-select: none; }
+.vol button { font: inherit; line-height: 1; cursor: pointer; border: 0; padding: 0; }
+.vol .vb { display: flex; align-items: flex-end; gap: .22em; height: 1.6em; padding: 0 .2em; cursor: pointer; }
+.vol .vb i { display: block; width: .5em; border-radius: .1em; background: #343b66; }
+.vol .vb i.on { background: #ffd45c; }
+#bezel-bottom .vol { position: absolute; z-index: 2; right: 0; top: 1em; font-size: 2.2em; color: #8f96c8; }
+#bezel-bottom .vol button { width: 1.5em; height: 1.5em; border-radius: 50%; background: #14172e; color: #8fd6c4; box-shadow: inset 0 .12em .2em #000; }
+#bezel-bottom .vol button:hover { color: #ffd45c; }
+#pc-bar .vol { font-size: 1.7em; color: #cfd3e0; }
+#pc-bar .vol button { width: 1.6em; height: 1.6em; border-radius: .3em; font-size: 1em; padding: 0; background: #3b5dc9; color: #fff; }
+#pc-bar .vol button:hover { background: #5578e6; }
+#pc-bar .vol .vb i { background: #4a4d63; }
+#pc-bar .vol .vb i.on { background: #ffd45c; }
+#pills { pointer-events: none; position: absolute; left: 0; right: 0; top: 1.6em; display: flex; justify-content: center; gap: 3em; }
+#pills i { display: block; width: 8em; height: 2.2em; border-radius: 1.1em; background: #e8e2cf; box-shadow: inset 0 -.3em 0 #c9c2ab; }
+
+/* カートリッジ選択(画面の中。ドット絵風の文字)。配色は画面の絵と同じ系統(ネイビー地にミント色の文字) */
+#picker { position: absolute; inset: 0; background: #1f2547; color: #8fd6c4; font-family: "Courier New", monospace; display: flex; flex-direction: column; align-items: center; padding: 4em 6em; box-sizing: border-box; }
+#picker-title { font-size: 4.2em; margin-bottom: 3em; letter-spacing: .1em; }
+#picker-list { list-style: none; padding: 0; margin: 0; width: 100%; max-height: 30em; overflow: hidden; }
+#picker-list li { font-size: 3.4em; padding: .3em .6em; margin: .15em 0; border: .08em solid transparent; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#picker-list li.sel { background: #8fd6c4; color: #1f2547; }
+#picker-list li small { font-size: .6em; opacity: .75; margin-left: 1em; }
+#picker-help { margin-top: auto; font-size: 2.6em; opacity: .8; color: #ffd45c; }
+
+/* 一時停止メニュー(Esc)。TIC-80 自身のメニューは、コンソールに出られてしまうので使わない */
+#gb-menu { position: absolute; inset: 0; background: rgba(31, 37, 71, .93); color: #8fd6c4; font-family: "Courier New", monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4em; }
+#gb-menu-title { font-size: 6em; letter-spacing: .2em; color: #ffd45c; }
+#gb-menu button { font-family: inherit; font-size: 3.6em; background: transparent; color: #8fd6c4; border: .08em solid #8fd6c4; padding: .3em 1.4em; cursor: pointer; }
+#gb-menu button:hover, #gb-menu button.sel { background: #8fd6c4; color: #1f2547; }
+
+/* =============================== 開発モード: PC のモニター風 =============================== */
+/* 高さの内訳(em): タイトル約3.5 + モニター67.4 + 台5 + 操作バー約8 = 約84。上の余白 44px + 下の余白 36px */
+#pc { --s: min(calc((100vh - 80px) / 84), calc(94vw / 112)); font-size: var(--s); position: absolute; left: 50%; transform: translateX(-50%); top: 44px; width: 112em; color: #cfd3e0; }
+#pc-title { font-size: 1.6em; margin: 0 0 .8em 1em; letter-spacing: .1em; opacity: .85; }
+#pc-monitor { box-sizing: border-box; width: 112em; padding: 5em; background: linear-gradient(#2b2d3a, #1e2029); border-radius: 3em; box-shadow: inset 0 .4em .5em #3a3c4d, 0 0 0 .5em #101118, 0 1em 3em #000; }
+#pc-screen { position: relative; width: 102em; aspect-ratio: 256 / 144; background: #1a1c2c; box-shadow: 0 0 0 .5em #0c0d12; }
+/* 日本語入力(IME)の受け皿: 見えない入力欄。IME の確定した文字だけを retro.js が TIC-80 に渡す(IME の候補窓は、この入力欄の位置に出る) */
+#ime-sink { position: absolute; left: 40%; top: 70%; width: 2px; height: 2px; padding: 0; margin: 0; border: 0; opacity: 0; resize: none; overflow: hidden; outline: none; background: transparent; color: transparent; caret-color: transparent; pointer-events: none; }
+#pc-stand { width: 24em; height: 5em; margin: 0 auto; background: linear-gradient(#252733, #15161d); clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%); }
+#pc-bar { display: flex; align-items: center; gap: 2em; margin-top: 2em; padding: 0 1em; }
+#pc-bar button { white-space: nowrap; font-size: 1.7em; padding: .3em 1em; background: #3b5dc9; color: #fff; border: 0; border-radius: .3em; cursor: pointer; }
+#pc-bar button:hover { background: #5578e6; }
+#pc-bar #refresh-btn { background: #2f8f6f; }
+#pc-bar #refresh-btn:hover { background: #3fae88; }
+#pc-hint { font-size: 1.4em; opacity: .75; }
+/* 画面の上に出す知らせ(ほかの人が更新した、など) */
+#toast { position: fixed; top: 5px; left: 50%; transform: translateX(-50%); max-width: 70vw; background: rgba(47, 143, 111, .96); color: #fff; font-size: 15px; line-height: 1.2; padding: 6px 18px; border-radius: 16px; z-index: 7; box-shadow: 0 2px 6px rgba(0,0,0,.6); pointer-events: none; }
+
+/* =============================== 共通 =============================== */
+#publish-modal { position: absolute; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 5; }
+#publish-box { background: #2b2d3a; color: #e6e8f2; padding: 24px 32px; border-radius: 8px; width: 420px; box-shadow: 0 8px 40px #000; font-size: 15px; }
+#publish-box h3 { margin: 0 0 12px; }
+#publish-box p { margin: 12px 0 6px; }
+#publish-box select, #publish-box input { width: 100%; box-sizing: border-box; padding: 8px; font-size: 15px; background: #1a1c2c; color: #fff; border: 1px solid #55586c; border-radius: 4px; }
+#publish-buttons { margin-top: 16px; display: flex; gap: 12px; justify-content: flex-end; }
+#publish-buttons button { font-size: 15px; padding: 8px 18px; border: 0; border-radius: 4px; cursor: pointer; background: #3b5dc9; color: #fff; }
+#publish-buttons #publish-cancel { background: #55586c; }
+#publish-note { font-size: 12px; opacity: .7; }
+
+#close-btn { position: fixed; top: 10px; right: 14px; border: 0; background: #b13e53; color: #fff; font-size: 18px; width: 48px; height: 32px; cursor: pointer; border-radius: 3px; z-index: 6; }
+#close-btn:hover { background: #d1495f; }
+#hint { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); color: #cfd3e0; font-size: 13px; background: rgba(0,0,0,.55); padding: 4px 12px; border-radius: 12px; white-space: nowrap; z-index: 6; }

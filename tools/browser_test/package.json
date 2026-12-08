@@ -1,0 +1,6 @@
+{
+  "name": "retro-console-browser-test",
+  "private": true,
+  "description": "TIC-80 Web 版を、普通のブラウザ(Edge/Chrome ヘッドレス)で動かして確かめる開発用の試験。FiveM には含めない",
+  "dependencies": { "puppeteer-core": "^23.0.0" }
+}
